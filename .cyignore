@@ -1,0 +1,8 @@
+docs
+output
+test
+$(SEARCH_embedded-i2c-sht4x)/example-usage-single-shot
+$(SEARCH_embedded-i2c-sht4x)/example-usage
+$(SEARCH_embedded-i2c-sht4x)/sample-implementations
+$(SEARCH_embedded-i2c-sht4x)/tests
+$(SEARCH_embedded-i2c-sht4x)/sensirion_i2c_hal.c
