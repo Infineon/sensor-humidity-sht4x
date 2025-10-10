@@ -32,6 +32,10 @@ extern "C"
 {
 #endif
 
+/* Commands to read sensor */
+#define CMD_HIGH_PRECISION  (0xFD)
+#define CMD_MED_PRECISION   (0xF6)
+#define CMD_LOW_PRECISION   (0xE0)
 
 /* Enumeration used for selecting I2C address*/
 typedef enum
@@ -144,6 +148,35 @@ cy_rslt_t mtb_sht4x_soft_reset(mtb_hal_i2c_t* i2c_instance);
 *
 ******************************************************************************/
 void mtb_sht4x_free(mtb_hal_i2c_t* i2c_instance);
+
+/******************************************************************************
+* Function Name: mtb_sht4x_measure_nonblocking
+*******************************************************************************
+* Summary:
+* reading the sensor
+*
+* Parameters:
+*  temperature        Pointer to temperature
+*  humidity           Pointer to humidity
+* Return: cy_rslt_t
+*
+******************************************************************************/
+cy_rslt_t mtb_sht4x_measure_nonblocking(int32_t* temperature, int32_t* humidity);
+
+/******************************************************************************
+* Function Name: mtb_sht4x_measurement_init
+*******************************************************************************
+* Summary:
+* Send the measurement initialization command based on precision
+*
+* Parameters:
+*  cmd        Measurement initialization command based on precision
+*
+* Return: None
+*
+******************************************************************************/
+void mtb_sht4x_measurement_init(uint8_t cmd);
+
 
 #if defined(__cplusplus)
 }

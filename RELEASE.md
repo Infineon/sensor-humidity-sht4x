@@ -17,6 +17,9 @@ See the [README.md](./README.md) and the [API reference guide](./api_reference.m
 
 * Initial release
 
+#### v1.1.0
+
+* Implemented non blocking APIs for reading sensor data
 
 ## Supported software and tools
 

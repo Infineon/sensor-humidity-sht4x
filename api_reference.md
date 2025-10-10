@@ -95,6 +95,12 @@ cy_rslt_t `mtb_sht4x_soft_reset(mtb_hal_i2c_t* i2c_instance)`
 void `mtb_sht4x_free(mtb_hal_i2c_t* i2c_instance)`
 - Frees up any resources allocated by `mtb_sht4x_init()`
 
+cy_rslt_t `mtb_sht4x_measure_nonblocking(int32_t* temperature, int32_t* humidity)`
+- This is the non-blocking API to read sensor data
+- Note: This API should be preceded by `mtb_sht4x_measurement_init()` API. The application code must also ensure a delay of ~10 msec between two API calls.
+
+void `mtb_sht4x_measurement_init(uint8_t cmd)`
+- Send the measurement initialization command based on precision
 
 ## Function documentation
 
@@ -204,6 +210,41 @@ void `mtb_sht4x_free(mtb_hal_i2c_t* i2c_instance)`
    [in] i2c_instance    |  Pointer to an initialized I2C object
 
    <br>
+
+#### mtb_sht4x_measure_nonblocking
+
+- cy_rslt_t `mtb_sht4x_measure_nonblocking(int32_t* temperature, int32_t* humidity)`
+
+  **Summary:** This is the non-blocking API to read sensor data.
+  
+  **Note:** This API should be preceded by `mtb_sht4x_measurement_init()` API. The application code must also ensure a delay of ~10 msec between two API calls.
+
+  **Parameter**
+
+   Parameters            |  Description       
+   :-------              |  :------------
+   [in] temperature    |  Pointer to temperature
+   [in] humidity    |  Pointer to humidity   
+
+   <br>
+ 
+   **Return**
+   - cy_rslt_t: Status of execution
+
+#### mtb_sht4x_measurement_init
+
+- void `mtb_sht4x_measurement_init(uint8_t cmd)`
+
+  **Summary:** Send the measurement initialization command based on precision.
+  
+  **Parameter**
+
+   Parameters            |  Description       
+   :-------              |  :------------
+   [in] cmd    |  Measurement initialization command based on precision
+
+   <br>
+
 
 ---
 © 2025, Cypress Semiconductor Corporation (an Infineon company) or an affiliate of Cypress Semiconductor Corporation.

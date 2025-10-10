@@ -23,11 +23,12 @@
  * limitations under the License.
  *****************************************************************************/
 
+#include "cy_result.h"
 #include "mtb_hal_i2c.h"
 #include "mtb_sht4x.h"
 #include "sensirion_i2c_hal.h"
 #include "sensirion_common.h"
-
+#include "sensirion_i2c.h"
 #if defined(__cplusplus)
 extern "C"
 {
@@ -43,6 +44,17 @@ extern "C"
 * Global variables
 ******************************************************************************/
 mtb_hal_i2c_t* sht4x_i2c = NULL;
+
+/******************************************************************************
+* Function Name: _mtb_convert_ticks_to_celsius
+******************************************************************************/
+int32_t _mtb_convert_ticks_to_celsius(uint16_t ticks);
+
+
+/******************************************************************************
+* Function Name: _mtb_convert_ticks_to_celsius
+******************************************************************************/
+int32_t _mtb_convert_ticks_to_percent_rh(uint16_t ticks);
 
 
 /******************************************************************************
@@ -134,6 +146,63 @@ void mtb_sht4x_free(mtb_hal_i2c_t* i2c_instance)
     sht4x_i2c = i2c_instance;
 
     sensirion_i2c_hal_free();
+}
+
+
+/******************************************************************************
+* mtb_sht4x_measure_nonblocking
+******************************************************************************/
+cy_rslt_t mtb_sht4x_measure_nonblocking(int32_t* temperature, int32_t* humidity)
+{
+    int16_t status = 0;
+    uint8_t comm_buf[6] = { 0 };
+    uint16_t rawT;
+    uint16_t rawRH;
+
+    status = sensirion_i2c_read_data_inplace(MTB_SHT40_ADDRESS_DEFAULT, comm_buf, 4);
+    if (status != 0)
+    {
+        return status;
+    }
+
+    rawT = sensirion_common_bytes_to_uint16_t(&comm_buf[0]);
+    rawRH = sensirion_common_bytes_to_uint16_t(&comm_buf[2]);
+
+    *temperature = _mtb_convert_ticks_to_celsius(rawT);
+    *humidity = _mtb_convert_ticks_to_percent_rh(rawRH);
+    return CY_RSLT_SUCCESS;
+}
+
+
+/******************************************************************************
+* mtb_sht4x_measurement_init
+******************************************************************************/
+void mtb_sht4x_measurement_init(uint8_t cmd)
+{
+    uint16_t reg_offset = 0;
+    uint8_t comm_buf[6] = { 0 };
+
+    /* Send measurement command */
+    reg_offset = sensirion_i2c_add_command8_to_buffer(comm_buf, reg_offset, cmd);
+    sensirion_i2c_write_data(MTB_SHT40_ADDRESS_DEFAULT, comm_buf, reg_offset);
+}
+
+
+/******************************************************************************
+* _mtb_convert_ticks_to_celsius
+******************************************************************************/
+int32_t _mtb_convert_ticks_to_celsius(uint16_t ticks)
+{
+    return ((21875 * (int32_t)ticks) >> 13) - 45000;
+}
+
+
+/******************************************************************************
+* _mtb_convert_ticks_to_percent_rh
+******************************************************************************/
+int32_t _mtb_convert_ticks_to_percent_rh(uint16_t ticks)
+{
+    return ((15625 * (int32_t)ticks) >> 13) - 6000;
 }
 
 
